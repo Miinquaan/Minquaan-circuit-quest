@@ -214,6 +214,11 @@
     .box-front{background-position:center top;transform:translateZ(calc(var(--length)/2))}
     .box-back{background-position:center 33.33333%;transform:rotateY(180deg) translateZ(calc(var(--length)/2))}
     .box-right{background-position:center 66.66667%;transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+    /* The charging port sits below the folder on the right face. */
+    .box-right::after{
+      content:"";position:absolute;left:88.2%;top:80.5%;width:4.8%;height:9%;
+      background:center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 27'%3E%3Crect x='1' y='1' width='72' height='25' rx='12' fill='%23798085' stroke='%23272d30' stroke-width='2'/%3E%3Crect x='5' y='5' width='64' height='17' rx='8' fill='%23101619'/%3E%3Crect x='14' y='12' width='46' height='4' rx='2' fill='%239ca7ad'/%3E%3C/svg%3E");
+    }
     .box-left{background-position:center bottom;transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
     .orbit-object{transition:none!important}.orbit-object[aria-pressed="true"] span{color:#89ffeb;outline:1px solid currentColor}
     .orbit-stage{cursor:grab;user-select:none;touch-action:pan-y;min-height:min(55vh,480px)}
