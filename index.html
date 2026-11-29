@@ -208,6 +208,11 @@
     .kit-box i{position:absolute;inset:0;backface-visibility:hidden;background-color:#416a48;background-repeat:no-repeat}
     .kit-box .box-lid,.kit-box .box-base{width:var(--w);height:var(--length);top:calc((var(--d) - var(--length))/2)}
     .box-lid{background-image:url('assets/hop-3d.jpg');background-size:100% 133.3333%;transform:rotateX(90deg) translateZ(calc(var(--d)/2))}
+    /* Reuse a recessed board cell for the two-contact socket below the grid. */
+    .box-lid::after{
+      content:"";position:absolute;left:29.9%;top:84.4%;width:14%;height:13.4%;
+      background:url('assets/hop-3d.jpg') 20.3% 59.2% / 714.29% 995.02% no-repeat;
+    }
     .box-base{transform:rotateX(-90deg) translateZ(calc(var(--d)/2))}
     .box-front,.box-back,.box-right,.box-left{background-image:url('assets/hop-bon-mat-ben.jpg');background-size:100% 400%}
     .kit-box .box-right,.kit-box .box-left{width:var(--length);left:calc((var(--w) - var(--length))/2)}
