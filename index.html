@@ -235,14 +235,22 @@
     .reader-close{position:sticky;top:0;float:right;margin:0 0 -44px;width:44px;height:44px;border-radius:50%;border:1px solid #79a9b5;background:#143448;color:white;font-size:26px;cursor:pointer;z-index:1}
     #gioi-thieu{position:relative;isolation:isolate}
     .parts-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none}
-    .observatory{position:relative;z-index:1}
-    .orbit-part{position:absolute;left:var(--x);top:var(--y);width:clamp(60px,9.5vw,144px);height:auto;opacity:1;transform:translate(-50%,-50%) rotate(var(--tilt));filter:drop-shadow(0 3px 5px #02101b70)}
+    .observatory{position:relative;z-index:1;pointer-events:none}
+    .observatory :is(.orbit-stage,button,dialog){pointer-events:auto}
+    .orbit-part{border:0;padding:0;background:transparent;pointer-events:auto;cursor:zoom-in}
+    .orbit-part img{display:block;width:100%;height:auto}
+    #part-preview{padding:0;border:0;background:transparent;overflow:visible}
+    #part-preview::backdrop{background:#041223dd}
+    #part-preview img{display:block;width:min(86vw,72vh,472px);height:auto}
+    #part-preview button{display:block;margin:12px auto 0;padding:8px 20px;border-radius:20px;cursor:pointer}
+
+    .orbit-part{position:absolute;left:var(--x);top:var(--y);width:clamp(64px,11vw,168px);height:auto;opacity:1;transform:translate(-50%,-50%) rotate(0deg);filter:drop-shadow(0 3px 5px #02101b70)}
     @media(prefers-reduced-motion:no-preference){
       .orbit-part{animation:parts-float var(--period) ease-in-out var(--delay) infinite alternate}
       @keyframes parts-float{
-        0%{transform:translate(-50%,-50%) translate(calc(-1 * var(--dx)),calc(-1 * var(--dy))) rotate(calc(var(--tilt) - 12deg))}
-        50%{transform:translate(-50%,-50%) translate(var(--dx),calc(-.6 * var(--dy))) rotate(var(--tilt))}
-        100%{transform:translate(-50%,-50%) translate(calc(2 * var(--dx)),calc(2 * var(--dy))) rotate(calc(var(--tilt) + 15deg))}
+        0%{transform:translate(-50%,-50%) translate(calc(-1 * var(--dx)),calc(-1 * var(--dy))) rotate(-3deg)}
+        50%{transform:translate(-50%,-50%) translate(var(--dx),calc(-.6 * var(--dy))) rotate(0deg)}
+        100%{transform:translate(-50%,-50%) translate(calc(2 * var(--dx)),calc(2 * var(--dy))) rotate(3deg)}
       }
     }
     .orbit-object{isolation:isolate}
@@ -284,20 +292,20 @@
     <div class="cover-cards" aria-hidden="true"><img src="assets/cards/A01.png" alt=""><img src="assets/cards/A08.png" alt=""><img src="assets/cards/A14.png" alt=""></div>
   </section>
   <section id="gioi-thieu" data-project-panel aria-labelledby="orbit-title">
-    <div class="parts-field" aria-hidden="true">
-      <img class="orbit-part" src="assets/cards/A02.png" style="--x:6%;--y:17%;--dx:-13px;--dy:14px;--tilt:-15deg;--period:9s;--delay:-0s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A04.png" style="--x:24%;--y:8%;--dx:10px;--dy:-12px;--tilt:-6deg;--period:10s;--delay:-3s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A01.png" style="--x:76%;--y:7%;--dx:-13px;--dy:-12px;--tilt:3deg;--period:11s;--delay:-6s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A03.png" style="--x:92%;--y:18%;--dx:10px;--dy:14px;--tilt:12deg;--period:12s;--delay:-9s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A05.png" style="--x:12%;--y:39%;--dx:-13px;--dy:-12px;--tilt:-10deg;--period:13s;--delay:-12s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A06.png" style="--x:5%;--y:61%;--dx:10px;--dy:-12px;--tilt:-1deg;--period:14s;--delay:-15s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A07.png" style="--x:88%;--y:37%;--dx:-13px;--dy:14px;--tilt:8deg;--period:15s;--delay:-18s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A09.png" style="--x:95%;--y:57%;--dx:10px;--dy:-12px;--tilt:-14deg;--period:9s;--delay:-21s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A10.png" style="--x:17%;--y:78%;--dx:-13px;--dy:-12px;--tilt:-5deg;--period:10s;--delay:-24s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A11.png" style="--x:8%;--y:92%;--dx:10px;--dy:14px;--tilt:4deg;--period:11s;--delay:-27s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A12.png" style="--x:36%;--y:89%;--dx:-13px;--dy:-12px;--tilt:13deg;--period:12s;--delay:-30s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A13.png" style="--x:65%;--y:91%;--dx:10px;--dy:-12px;--tilt:-9deg;--period:13s;--delay:-33s" alt="" draggable="false" decoding="async">
-      <img class="orbit-part" src="assets/cards/A15.png" style="--x:86%;--y:82%;--dx:-13px;--dy:14px;--tilt:0deg;--period:14s;--delay:-36s" alt="" draggable="false" decoding="async">
+    <div class="parts-field">
+      <button class="orbit-part" type="button" style="--x:6%;--y:17%;--dx:-13px;--dy:14px;--tilt:-15deg;--period:9s;--delay:-0s" aria-haspopup="dialog" aria-label="Phóng to thẻ A02"><img src="assets/cards/A02.png" alt="Thẻ linh kiện A02" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:24%;--y:8%;--dx:10px;--dy:-12px;--tilt:-6deg;--period:10s;--delay:-3s" aria-haspopup="dialog" aria-label="Phóng to thẻ A04"><img src="assets/cards/A04.png" alt="Thẻ linh kiện A04" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:76%;--y:7%;--dx:-13px;--dy:-12px;--tilt:3deg;--period:11s;--delay:-6s" aria-haspopup="dialog" aria-label="Phóng to thẻ A01"><img src="assets/cards/A01.png" alt="Thẻ linh kiện A01" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:92%;--y:18%;--dx:10px;--dy:14px;--tilt:12deg;--period:12s;--delay:-9s" aria-haspopup="dialog" aria-label="Phóng to thẻ A03"><img src="assets/cards/A03.png" alt="Thẻ linh kiện A03" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:12%;--y:39%;--dx:-13px;--dy:-12px;--tilt:-10deg;--period:13s;--delay:-12s" aria-haspopup="dialog" aria-label="Phóng to thẻ A05"><img src="assets/cards/A05.png" alt="Thẻ linh kiện A05" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:5%;--y:61%;--dx:10px;--dy:-12px;--tilt:-1deg;--period:14s;--delay:-15s" aria-haspopup="dialog" aria-label="Phóng to thẻ A06"><img src="assets/cards/A06.png" alt="Thẻ linh kiện A06" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:88%;--y:37%;--dx:-13px;--dy:14px;--tilt:8deg;--period:15s;--delay:-18s" aria-haspopup="dialog" aria-label="Phóng to thẻ A07"><img src="assets/cards/A07.png" alt="Thẻ linh kiện A07" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:95%;--y:57%;--dx:10px;--dy:-12px;--tilt:-14deg;--period:9s;--delay:-21s" aria-haspopup="dialog" aria-label="Phóng to thẻ A09"><img src="assets/cards/A09.png" alt="Thẻ linh kiện A09" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:17%;--y:78%;--dx:-13px;--dy:-12px;--tilt:-5deg;--period:10s;--delay:-24s" aria-haspopup="dialog" aria-label="Phóng to thẻ A10"><img src="assets/cards/A10.png" alt="Thẻ linh kiện A10" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:8%;--y:92%;--dx:10px;--dy:14px;--tilt:4deg;--period:11s;--delay:-27s" aria-haspopup="dialog" aria-label="Phóng to thẻ A11"><img src="assets/cards/A11.png" alt="Thẻ linh kiện A11" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:36%;--y:89%;--dx:-13px;--dy:-12px;--tilt:13deg;--period:12s;--delay:-30s" aria-haspopup="dialog" aria-label="Phóng to thẻ A12"><img src="assets/cards/A12.png" alt="Thẻ linh kiện A12" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:65%;--y:91%;--dx:10px;--dy:-12px;--tilt:-9deg;--period:13s;--delay:-33s" aria-haspopup="dialog" aria-label="Phóng to thẻ A13"><img src="assets/cards/A13.png" alt="Thẻ linh kiện A13" draggable="false"></button>
+      <button class="orbit-part" type="button" style="--x:86%;--y:82%;--dx:-13px;--dy:14px;--tilt:0deg;--period:14s;--delay:-36s" aria-haspopup="dialog" aria-label="Phóng to thẻ A15"><img src="assets/cards/A15.png" alt="Thẻ linh kiện A15" draggable="false"></button>
     </div>
     <div class="observatory">
       <header><h1 id="orbit-title">Circuit Quest</h1><p>Kéo để xoay quỹ đạo. Chọn một hình để xem gần và đọc giới thiệu.</p></header>
@@ -381,8 +389,19 @@
       };
     </script>
   </section>
+  <dialog id="part-preview" aria-label="Thẻ linh kiện phóng to"><img alt=""><form method="dialog"><button>Đóng</button></form></dialog>
   </main>
   <script>
+    const partPreview = document.getElementById('part-preview');
+    document.querySelectorAll('.orbit-part').forEach(button => {
+      button.addEventListener('click', () => {
+        const source = button.querySelector('img');
+        const preview = partPreview.querySelector('img');
+        preview.src = source.src;
+        preview.alt = source.alt;
+        partPreview.showModal();
+      });
+    });
     const panels = Array.from(document.querySelectorAll('[data-project-panel]'));
     const links = document.querySelectorAll('.project-nav a');
     let previewItem = null;
