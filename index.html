@@ -116,7 +116,7 @@
     @media(prefers-reduced-motion:no-preference){.track-fill,.track-tip{transition:stroke-dashoffset .48s ease-in-out}}
       body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
     body>main{flex:1}
-    body:has(#trang-chu:not([hidden])),body:has(#gioi-thieu:not([hidden])){background:#081c46}
+    body:has(#trang-chu:not([hidden])){background:#081c46}
     #projectIntro,.about-art{display:grid;overflow:clip;min-width:0}
     #projectIntro>[data-step],.about-art>.step-art{grid-area:1/1;min-width:0}
     .step-track .track-fill,.step-track .track-tip{transition-duration:.55s}
@@ -180,6 +180,9 @@
     .story-gallery .art-3>.mission-crop{translate:0 calc(1.6 * var(--piece-rise,0px))}
     @media(prefers-reduced-motion:reduce){.story-text .page-copy>*{opacity:1;transform:none}}
     #gioi-thieu:not([hidden]){display:block;padding:0;max-width:none;background:radial-gradient(ellipse at 50% 34%,#14495a 0%,#0b253c 40%,#071528 76%);color:#eef8ff}
+    body:has(#gioi-thieu:not([hidden])){background:#071528}
+    main:has(> #gioi-thieu:not([hidden])){display:flex;flex-direction:column}
+    main > #gioi-thieu:not([hidden]){flex:1;min-height:0}
     .observatory{max-width:1000px;margin:auto;padding:clamp(24px,4vw,54px) 16px 64px;text-align:center}
     #gioi-thieu .observatory h1{color:white;font-size:clamp(36px,6vw,72px);margin:0;letter-spacing:-.045em}
     .observatory header p{color:#b7cddd}
@@ -222,7 +225,7 @@
     #gioi-thieu{position:relative;isolation:isolate}
     .parts-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none}
     .observatory{position:relative;z-index:1}
-    .orbit-part{position:absolute;left:var(--x);top:var(--y);width:clamp(44px,7vw,104px);height:auto;opacity:1;transform:translate(-50%,-50%) rotate(var(--tilt));filter:drop-shadow(0 3px 5px #02101b70)}
+    .orbit-part{position:absolute;left:var(--x);top:var(--y);width:clamp(60px,9.5vw,144px);height:auto;opacity:1;transform:translate(-50%,-50%) rotate(var(--tilt));filter:drop-shadow(0 3px 5px #02101b70)}
     @media(prefers-reduced-motion:no-preference){
       .orbit-part{animation:parts-float var(--period) ease-in-out var(--delay) infinite alternate}
       @keyframes parts-float{
